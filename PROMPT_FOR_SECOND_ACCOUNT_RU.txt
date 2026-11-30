@@ -1,0 +1,31 @@
+Ты продолжаешь проект FrameForge X ULTIMATE. Твоя задача — НЕ переписать его и НЕ выдать очередной ZIP с непроверенным исходным кодом. Главная цель: получить реально собранный, запускающийся Windows x64 single-file self-contained EXE, подтвердив это сборкой, тестами и запуском.
+
+КОНТЕКСТ ПК ПОЛЬЗОВАТЕЛЯ:
+- Windows 11 x64
+- AMD Ryzen 5 5600G
+- NVIDIA GeForce RTX 4060 8 GB
+- 32 GB RAM
+- Fortnite, пользователь хочет максимально низкие графические настройки («potato»), низкую дальность прорисовки и при этом не превращать картинку в намеренно размытую кашу.
+- Текущие около 300 FPS; пользователь хотел бы больше, но НЕ обещай 600/1000 FPS. Объясняй результат только измерениями: AVG FPS, 1% low, 0.1% low, frame time, CPU/GPU usage, clocks и temperatures.
+
+ФАЙЛЫ:
+- В этом архиве есть чистая структура проекта FrameForge X, основанная на защищённом исходнике Claude.
+- Исходный защищённый архив SHA256: 80237a66f8a5db97cf8df69b4b9411be5d118bfeda261f985966b68cfcc6eefe. Не перезаписывай его.
+- В текущем архиве уже добавлен отдельный Fortnite-профиль `Potato — Maximum FPS`: ViewDistance=0, 3D Resolution=100%, shadows/effects/postprocessing/textures/AA/foliage/shading=0, VSync=False. Добавление сделано отдельным классом и подключено в Pages3, плюс добавлен тест. Этот тест пока НЕ запускался.
+- Подробный отчёт: AUDIT_AND_BUILD_HANDOFF_RU.md.
+
+ОБЯЗАТЕЛЬНЫЙ ПОРЯДОК РАБОТЫ:
+1. Сначала изучи весь архив и handoff. Не говори, что что-то проверил, если реально не проверил.
+2. На Windows 10/11 x64 проверь `dotnet --info`. Нужен .NET 10 SDK согласно global.json (10.0.100 или совместимый roll-forward).
+3. Выполни restore, build Release, оба набора тестов. Сохрани полный stdout/stderr и exit codes. Если есть ошибки — исправляй по одной, минимальным diff, добавляй тесты. Не скрывай warnings.
+4. Не меняй без необходимости защищённые модули: TweakCatalog.cs, TweakEngine.cs, Processes.cs, ProcessActions.cs, Benchmark.cs, CleanupEngine.cs, Automation.cs, Fortnite.cs. Никаких массовых рефакторингов ради красоты.
+5. Проверяй runtime: запуск приложения, все 17 разделов, навигацию, DI, мониторинг, логирование, settings, UAC, резервное копирование/откат, cleanup dry-run, Background Killer. Не применяй разрушительные твики на реальном ПК.
+6. Проверь Fortnite профиль: корректно ли игра читает эти ключи, не создаются ли отсутствующие ключи, работает ли backup/restore, не перезаписывает ли Fortnite изменения. Пользователь явно просил низкую дальность прорисовки, не ставь Epic view distance.
+7. Только после успешных build/tests/runtime выполни publish:
+   `dotnet publish src/FrameForge.App/FrameForge.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o dist`
+   Убедись, что `dist\FrameForgeX.exe` существует, не нулевого размера, запускается, и вычисли SHA256.
+8. Если не можешь выполнить какой-либо шаг (например, нет Windows/SDK), честно остановись и сообщи точное препятствие. Не называй исходник EXE. Не имитируй сборку.
+9. Не отключай Windows Defender, Firewall, UAC, Windows Update, античит, системные/драйверные службы. Не предлагай RAM cleaners, HPET/timer hacks, TCPAckFrequency/TCPNoDelay placebo tweaks, удаление shader cache ради FPS.
+10. Никаких обещаний «минимум 600 FPS». Сначала benchmark одинаковой сцены/разрешения/рендерера/лимита FPS до и после. Если CPU bottleneck — не делай вид, что GPU твики решат проблему.
+
+ПОЛЬЗОВАТЕЛЮ НУЖЕН ГОТОВЫЙ EXE, А НЕ ПРОСТО ИСХОДНИК. Приоритет — реальная сборка и подтверждённая работоспособность. В финале перечисли конкретные изменённые файлы, команды, результаты, ошибки, SHA256 EXE и известные ограничения. Если EXE не создан — скажи это прямо.

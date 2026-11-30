@@ -1,0 +1,21 @@
+<Window x:Class="FrameForge.App.ConfirmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="680" SizeToContent="Height" MaxHeight="720" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize" ShowInTaskbar="False" Background="{StaticResource Bg}" Foreground="{StaticResource Text}">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock x:Name="QuestionText" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <ScrollViewer Grid.Row="1" MaxHeight="400" Margin="0,14,0,16" VerticalScrollBarVisibility="Auto">
+            <TextBlock x:Name="DetailsText" TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontFamily="Consolas" FontSize="12.5"/>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="NoButton" Margin="0,0,10,0" MinWidth="170" IsDefault="True" IsCancel="True" Click="No_Click"/>
+            <Button x:Name="YesButton" MinWidth="190" Style="{StaticResource AccentButton}" Click="Yes_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

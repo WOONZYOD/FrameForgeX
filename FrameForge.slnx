@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FrameForge.Core/FrameForge.Core.csproj" />
+    <Project Path="src/FrameForge.Logging/FrameForge.Logging.csproj" />
+    <Project Path="src/FrameForge.BackupRestore/FrameForge.BackupRestore.csproj" />
+    <Project Path="src/FrameForge.Tweaks/FrameForge.Tweaks.csproj" />
+    <Project Path="src/FrameForge.ProcessManager/FrameForge.ProcessManager.csproj" />
+    <Project Path="src/FrameForge.SystemScanner/FrameForge.SystemScanner.csproj" />
+    <Project Path="src/FrameForge.HardwareMonitoring/FrameForge.HardwareMonitoring.csproj" />
+    <Project Path="src/FrameForge.NetworkDiagnostics/FrameForge.NetworkDiagnostics.csproj" />
+    <Project Path="src/FrameForge.Cleanup/FrameForge.Cleanup.csproj" />
+    <Project Path="src/FrameForge.Benchmark/FrameForge.Benchmark.csproj" />
+    <Project Path="src/FrameForge.FortniteIntegration/FrameForge.FortniteIntegration.csproj" />
+    <Project Path="src/FrameForge.Automation/FrameForge.Automation.csproj" />
+    <Project Path="src/FrameForge.Windows/FrameForge.Windows.csproj" />
+    <Project Path="src/FrameForge.App/FrameForge.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FrameForge.Tests/FrameForge.Tests.csproj" />
+    <Project Path="tests/FrameForge.Tests.Windows/FrameForge.Tests.Windows.csproj" />
+  </Folder>
+</Solution>

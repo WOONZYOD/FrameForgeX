@@ -1,0 +1,236 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:FrameForge.App.ViewModels"
+                    xmlns:inf="clr-namespace:FrameForge.App.Infrastructure">
+
+    <!-- ===== Общий блок списка настроек (Tweaks, CPU, GPU, Memory, Storage, Network) ===== -->
+    <DataTemplate x:Key="TweakRowTemplate" DataType="{x:Type vm:TweakRow}">
+        <Border Style="{DynamicResource CardBorder}">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Title}" Style="{DynamicResource SectionTitle}"/>
+                        <TextBlock Text="{Binding StateText}" Foreground="{DynamicResource Accent}" Margin="12,2,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding Description}" Style="{DynamicResource MutedText}"/>
+                    <TextBlock Margin="0,6,0,0"><Run Text="Сейчас: "/><Run Text="{Binding Current, Mode=OneWay}"/></TextBlock>
+                    <TextBlock><Run Text="После: "/><Run Text="{Binding Proposed, Mode=OneWay}"/></TextBlock>
+                    <TextBlock Style="{DynamicResource MutedText}" Margin="0,6,0,0">
+                        <Run Text="Доказательность: "/><Run Text="{Binding Evidence, Mode=OneWay}"/>
+                        <Run Text="   Риск: "/><Run Text="{Binding Risk, Mode=OneWay}"/>
+                        <Run Text="   "/><Run Text="{Binding Rights, Mode=OneWay}"/>
+                        <Run Text="   "/><Run Text="{Binding Reboot, Mode=OneWay}"/>
+                    </TextBlock>
+                    <TextBlock Text="{Binding ExpectedEffect}" Style="{DynamicResource MutedText}"/>
+                    <TextBlock Text="{Binding Risks}" Foreground="{DynamicResource Warn}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                    <Button Content="Применить" Command="{Binding ApplyCommand}" IsEnabled="{Binding CanApply}" Style="{DynamicResource AccentButton}" Margin="0,0,0,6"/>
+                    <Button Content="Откатить" Command="{Binding RollbackCommand}" IsEnabled="{Binding HasUndo}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="TweakListBlock" DataType="{x:Type vm:TweakListViewModel}">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
+                <ComboBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile}" DisplayMemberPath="Name"/>
+                <Button Content="Применить профиль" Command="{Binding ApplyProfileCommand}" Style="{DynamicResource AccentButton}"/>
+                <Button Content="Обновить состояние" Command="{Binding RefreshCommand}"/>
+            </StackPanel>
+            <TextBlock Text="{Binding SelectedProfile.Description}" Style="{DynamicResource MutedText}" Margin="0,0,0,8"/>
+            <TextBlock Text="{Binding AdminNote}" Foreground="{DynamicResource Warn}" Margin="0,0,0,8"/>
+            <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{DynamicResource TweakRowTemplate}"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- ===== Dashboard ===== -->
+    <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="{Binding Title}" Style="{DynamicResource PageTitle}"/>
+                <TextBlock Text="{Binding Subtitle}" Style="{DynamicResource MutedText}"/>
+                <TextBlock Text="{Binding ProfileState}" Foreground="{DynamicResource Accent}" Margin="0,8,0,8"/>
+                <WrapPanel>
+                    <Border Style="{DynamicResource CardBorder}" Width="420">
+                        <StackPanel>
+                            <TextBlock Text="Процессор" Style="{DynamicResource SectionTitle}"/>
+                            <TextBlock Text="{Binding CpuName}" Style="{DynamicResource MutedText}"/>
+                            <TextBlock><Run Text="Загрузка: "/><Run Text="{Binding CpuText, Mode=OneWay}"/></TextBlock>
+                            <TextBlock><Run Text="Температура: "/><Run Text="{Binding CpuTemp, Mode=OneWay}"/></TextBlock>
+                            <inf:LineChart Values="{Binding CpuSeries}" Max="100" Unit="%" Height="70" Stroke="{DynamicResource Accent}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{DynamicResource CardBorder}" Width="420">
+                        <StackPanel>
+                            <TextBlock Text="Видеокарта" Style="{DynamicResource SectionTitle}"/>
+                            <TextBlock Text="{Binding GpuName}" Style="{DynamicResource MutedText}"/>
+                            <TextBlock><Run Text="Загрузка: "/><Run Text="{Binding GpuText, Mode=OneWay}"/></TextBlock>
+                            <TextBlock><Run Text="Температура: "/><Run Text="{Binding GpuTemp, Mode=OneWay}"/></TextBlock>
+                            <inf:LineChart Values="{Binding GpuSeries}" Max="100" Unit="%" Height="70" Stroke="{DynamicResource Good}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{DynamicResource CardBorder}" Width="420">
+                        <StackPanel>
+                            <TextBlock Text="Память и диски" Style="{DynamicResource SectionTitle}"/>
+                            <TextBlock Text="{Binding RamText}" Style="{DynamicResource MutedText}"/>
+                            <ProgressBar Value="{Binding RamPercent}" Maximum="100" Margin="0,6,0,6"/>
+                            <TextBlock Text="{Binding DiskText}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{DynamicResource CardBorder}" Width="420">
+                        <StackPanel>
+                            <TextBlock Text="Сеть" Style="{DynamicResource SectionTitle}"/>
+                            <TextBlock Text="{Binding NetText}"/>
+                            <TextBlock Text="{Binding PingText}" Style="{DynamicResource MutedText}" Margin="0,6,0,6"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Проверить ping" Command="{Binding PingCommand}"/>
+                                <Button Content="Обновить данные" Command="{Binding RefreshCommand}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+                <Border Style="{DynamicResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Наблюдения" Style="{DynamicResource SectionTitle}"/>
+                        <ItemsControl ItemsSource="{Binding Advice}"/>
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="{Binding Status}" Style="{DynamicResource MutedText}"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+
+    <!-- ===== System Scanner ===== -->
+    <DataTemplate DataType="{x:Type vm:ScannerViewModel}">
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" Style="{DynamicResource PageTitle}"/>
+                <TextBlock Text="{Binding Subtitle}" Style="{DynamicResource MutedText}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Margin="0,10,0,6">
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Сканировать" Command="{Binding RunCommand}" Style="{DynamicResource AccentButton}"/>
+                    <Button Content="Отмена" Command="{Binding CancelCommand}"/>
+                    <Button Content="Отчёт TXT" Command="{Binding ExportTxtCommand}"/>
+                    <Button Content="Отчёт JSON" Command="{Binding ExportJsonCommand}"/>
+                </StackPanel>
+                <ProgressBar Value="{Binding Progress}" Maximum="100" Margin="0,8,0,2"/>
+                <TextBlock Text="{Binding ProgressText}" Style="{DynamicResource MutedText}"/>
+            </StackPanel>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <ListBox ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}" DisplayMemberPath="Title"
+                         Background="{DynamicResource Card}" BorderBrush="{DynamicResource Border}" Foreground="{DynamicResource Text}" Margin="0,6,10,0"/>
+                <DataGrid Grid.Column="1" ItemsSource="{Binding Items}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Элемент" Binding="{Binding Name}" Width="2*"/>
+                        <DataGridTextColumn Header="Издатель" Binding="{Binding Publisher}" Width="*"/>
+                        <DataGridTextColumn Header="Версия" Binding="{Binding Version}"/>
+                        <DataGridTextColumn Header="Состояние" Binding="{Binding State}"/>
+                        <DataGridTextColumn Header="Путь" Binding="{Binding Path}" Width="2*"/>
+                        <DataGridTextColumn Header="Заметка" Binding="{Binding Note}" Width="2*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+            <TextBlock Grid.Row="3" Text="{Binding Status}" Style="{DynamicResource MutedText}" Margin="0,8,0,0"/>
+        </Grid>
+    </DataTemplate>
+
+    <!-- ===== Background Killer ===== -->
+    <DataTemplate DataType="{x:Type vm:BackgroundKillerViewModel}">
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="2*"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" Style="{DynamicResource PageTitle}"/>
+                <TextBlock Text="{Binding Subtitle}" Style="{DynamicResource MutedText}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,4">
+                <Button Content="Обновить" Command="{Binding RefreshCommand}"/>
+                <Button Content="Закрыть выбранные" Command="{Binding CloseCommand}" Style="{DynamicResource AccentButton}"/>
+                <Button Content="Вернуть закрытые" Command="{Binding RelaunchCommand}"/>
+                <CheckBox Content="Принудительно" IsChecked="{Binding ForceClose}" Margin="14,0,0,0"/>
+                <CheckBox Content="Показывать системные" IsChecked="{Binding ShowSystem}"/>
+            </StackPanel>
+            <DataGrid Grid.Row="2" ItemsSource="{Binding Rows}" IsReadOnly="False">
+                <DataGrid.Columns>
+                    <DataGridCheckBoxColumn Header="" Binding="{Binding IsSelected}" IsReadOnly="False" Width="40"/>
+                    <DataGridTextColumn Header="Приложение" Binding="{Binding Name}" IsReadOnly="True" Width="2*"/>
+                    <DataGridTextColumn Header="Тип" Binding="{Binding CategoryText}" IsReadOnly="True" Width="*"/>
+                    <DataGridTextColumn Header="Проц." Binding="{Binding ProcessCount}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="ОЗУ" Binding="{Binding MemoryText}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="CPU" Binding="{Binding CpuText}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Сеть" Binding="{Binding NetText}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Автозапуск" Binding="{Binding AutostartText}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Окно" Binding="{Binding WindowText}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Безопасность" Binding="{Binding SafetyText}" IsReadOnly="True" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,0">
+                <TextBlock Text="Автозагрузка" Style="{DynamicResource SectionTitle}" Margin="0,0,14,0"/>
+                <Button Content="Отключить выбранный пункт" Command="{Binding DisableStartupCommand}"/>
+            </StackPanel>
+            <DataGrid Grid.Row="4" ItemsSource="{Binding StartupRows}" SelectedItem="{Binding SelectedStartup}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Команда" Binding="{Binding Command}" Width="3*"/>
+                    <DataGridTextColumn Header="Источник" Binding="{Binding SourceText}" Width="2*"/>
+                    <DataGridTextColumn Header="Состояние" Binding="{Binding StateText}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock Grid.Row="5" Text="{Binding Status}" Style="{DynamicResource MutedText}" Margin="0,8,0,0"/>
+        </Grid>
+    </DataTemplate>
+
+    <!-- ===== Gaming Mode ===== -->
+    <DataTemplate DataType="{x:Type vm:GamingModeViewModel}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="{Binding Title}" Style="{DynamicResource PageTitle}"/>
+                <TextBlock Text="{Binding Subtitle}" Style="{DynamicResource MutedText}"/>
+                <TextBlock Text="{Binding StateText}" Foreground="{DynamicResource Accent}" FontSize="16" FontWeight="SemiBold" Margin="0,10,0,10"/>
+                <Border Style="{DynamicResource CardBorder}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ComboBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile}" DisplayMemberPath="Name"/>
+                            <CheckBox Content="Закрыть фоновые приложения" IsChecked="{Binding IncludeApps}"/>
+                            <CheckBox Content="Принудительно" IsChecked="{Binding ForceClose}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <CheckBox Content="Откатить настройки после игры" IsChecked="{Binding RestoreAfter}"/>
+                            <CheckBox Content="Вернуть закрытые приложения" IsChecked="{Binding RelaunchAfter}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button Content="Найти приложения" Command="{Binding ScanCommand}"/>
+                            <Button Content="Показать план" Command="{Binding PreviewCommand}"/>
+                            <Button Content="Запустить игровой режим" Command="{Binding StartCommand}" Style="{DynamicResource AccentButton}"/>
+                            <Button Content="Завершить и вернуть всё" Command="{Binding EndCommand}"/>
+                            <Button Content="Одобрить план для автозапуска" Command="{Binding ApproveCommand}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{DynamicResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="План" Style="{DynamicResource SectionTitle}"/>
+                        <TextBlock Text="{Binding PlanText}" FontFamily="Consolas"/>
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="Приложения-кандидаты" Style="{DynamicResource SectionTitle}"/>
+                <DataGrid ItemsSource="{Binding Candidates}" IsReadOnly="False" MaxHeight="260">
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn Binding="{Binding IsSelected}" IsReadOnly="False" Width="40"/>
+                        <DataGridTextColumn Header="Приложение" Binding="{Binding Name}" IsReadOnly="True" Width="2*"/>
+                        <DataGridTextColumn Header="ОЗУ" Binding="{Binding MemoryText}" IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Что произойдёт" Binding="{Binding WhatHappens}" IsReadOnly="True" Width="3*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Text="Журнал сессии" Style="{DynamicResource SectionTitle}" Margin="0,12,0,0"/>
+                <ItemsControl ItemsSource="{Binding SessionLog}"/>
+                <TextBlock Text="{Binding Status}" Style="{DynamicResource MutedText}" Margin="0,8,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+</ResourceDictionary>

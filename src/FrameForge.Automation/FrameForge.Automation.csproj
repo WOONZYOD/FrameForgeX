@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>FrameForge.Automation</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FrameForge.Core\FrameForge.Core.csproj" />
+    <ProjectReference Include="..\FrameForge.Tweaks\FrameForge.Tweaks.csproj" />
+    <ProjectReference Include="..\FrameForge.ProcessManager\FrameForge.ProcessManager.csproj" />
+    <ProjectReference Include="..\FrameForge.HardwareMonitoring\FrameForge.HardwareMonitoring.csproj" />
+  </ItemGroup>
+</Project>

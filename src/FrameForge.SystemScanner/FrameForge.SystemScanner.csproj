@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>FrameForge.SystemScanner</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FrameForge.Core\FrameForge.Core.csproj" />
+    <ProjectReference Include="..\FrameForge.ProcessManager\FrameForge.ProcessManager.csproj" />
+    <ProjectReference Include="..\FrameForge.Cleanup\FrameForge.Cleanup.csproj" />
+  </ItemGroup>
+</Project>

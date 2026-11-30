@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FrameForge.Core\FrameForge.Core.csproj" />
+    <ProjectReference Include="..\..\src\FrameForge.Logging\FrameForge.Logging.csproj" />
+    <ProjectReference Include="..\..\src\FrameForge.BackupRestore\FrameForge.BackupRestore.csproj" />
+    <ProjectReference Include="..\..\src\FrameForge.Tweaks\FrameForge.Tweaks.csproj" />
+    <ProjectReference Include="..\..\src\FrameForge.Cleanup\FrameForge.Cleanup.csproj" />
+    <ProjectReference Include="..\..\src\FrameForge.HardwareMonitoring\FrameForge.HardwareMonitoring.csproj" />
+    <ProjectReference Include="..\..\src\FrameForge.Benchmark\FrameForge.Benchmark.csproj" />
+    <ProjectReference Include="..\..\src\FrameForge.FortniteIntegration\FrameForge.FortniteIntegration.csproj" />
+    <ProjectReference Include="..\..\src\FrameForge.ProcessManager\FrameForge.ProcessManager.csproj" />
+  </ItemGroup>
+</Project>

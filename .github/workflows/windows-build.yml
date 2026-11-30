@@ -1,0 +1,72 @@
+name: FrameForge X - Windows x64 build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frameforge-x-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test and publish Windows x64
+    runs-on: windows-2022
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install pinned .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.100
+
+      - name: Verify build environment
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet --info
+          $version = (dotnet --version).Trim()
+          if (-not $version.StartsWith('10.')) {
+            throw "Expected .NET 10 SDK, found $version"
+          }
+
+      - name: Restore, build, test and publish
+        shell: pwsh
+        run: ./scripts/build.ps1
+
+      - name: Write artifact checksum
+        if: success()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Resolve-Path './dist/FrameForgeX.exe'
+          $item = Get-Item $exe
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash
+          @(
+            'Artifact: FrameForgeX.exe'
+            "Size bytes: $($item.Length)"
+            "SHA256: $hash"
+            "Commit: $env:GITHUB_SHA"
+            "Runner: $env:ImageOS / $env:ImageVersion"
+          ) | Set-Content './dist/SHA256SUMS.txt' -Encoding utf8
+
+      - name: Upload executable and build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FrameForgeX-Windows-x64-${{ github.run_number }}
+          path: |
+            dist/FrameForgeX.exe
+            dist/SHA256SUMS.txt
+            build-logs/*.log
+          if-no-files-found: warn
+          retention-days: 14

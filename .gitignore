@@ -1,0 +1,10 @@
+# .NET / Visual Studio
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Build output and logs
+dist/
+build-logs/

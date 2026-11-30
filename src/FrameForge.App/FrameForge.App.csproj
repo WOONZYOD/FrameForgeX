@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>FrameForge.App</RootNamespace>
+    <AssemblyName>FrameForgeX</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <Product>FRAMEFORGE X ULTIMATE</Product>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FrameForge.Core\FrameForge.Core.csproj" />
+    <ProjectReference Include="..\FrameForge.Logging\FrameForge.Logging.csproj" />
+    <ProjectReference Include="..\FrameForge.BackupRestore\FrameForge.BackupRestore.csproj" />
+    <ProjectReference Include="..\FrameForge.Tweaks\FrameForge.Tweaks.csproj" />
+    <ProjectReference Include="..\FrameForge.ProcessManager\FrameForge.ProcessManager.csproj" />
+    <ProjectReference Include="..\FrameForge.SystemScanner\FrameForge.SystemScanner.csproj" />
+    <ProjectReference Include="..\FrameForge.HardwareMonitoring\FrameForge.HardwareMonitoring.csproj" />
+    <ProjectReference Include="..\FrameForge.NetworkDiagnostics\FrameForge.NetworkDiagnostics.csproj" />
+    <ProjectReference Include="..\FrameForge.Cleanup\FrameForge.Cleanup.csproj" />
+    <ProjectReference Include="..\FrameForge.Benchmark\FrameForge.Benchmark.csproj" />
+    <ProjectReference Include="..\FrameForge.FortniteIntegration\FrameForge.FortniteIntegration.csproj" />
+    <ProjectReference Include="..\FrameForge.Automation\FrameForge.Automation.csproj" />
+    <ProjectReference Include="..\FrameForge.Windows\FrameForge.Windows.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+  </ItemGroup>
+</Project>
