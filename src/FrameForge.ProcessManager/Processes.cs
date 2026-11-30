@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using FrameForge.Core;
 
 namespace FrameForge.ProcessManager;
@@ -181,8 +181,8 @@ public static class AppGrouper
             }
             g.Safety = strictest?.Safety ?? CloseSafety.Protected;
             g.WhatHappensOnClose = strictest?.Reason ?? "";
-            g.ExePath ??= g.Processes.Select(p => p.Path).FirstOrDefault(x => x is not null);
-            var exeName = g.ExePath is null ? null : System.IO.Path.GetFileName(g.ExePath);
+            var exePath = g.ExePath ?? g.Processes.Select(p => p.Path).FirstOrDefault(x => x is not null);
+            var exeName = exePath is null ? null : System.IO.Path.GetFileName(exePath);
             g.IsAutostart = exeName is not null && startup.Any(s => s.Enabled && s.Command.Contains(exeName, StringComparison.OrdinalIgnoreCase));
         }
         return groups.Values.OrderByDescending(g => g.TotalWorkingSetBytes).ToList();
